@@ -197,8 +197,7 @@ textarea.fb{grid-column:1/-1;min-height:110px;font-size:14px;margin-top:6px}
     </button>
     <div class="below">
       <p id="tap">Mührü kırmak için zarfa dokun</p>
-      <div class="task"><b>Yılbaşı görevin</b><p id="task"></p></div>
-      <div class="task" id="notebox" hidden><b>Organizatörden not</b><p class="note" id="note"></p></div>
+            <div class="task" id="notebox" hidden><b>Organizatörden not</b><p class="note" id="note"></p></div>
     </div>
   </div>
 </section>
@@ -225,18 +224,6 @@ const BASE = /claude/.test(location.hostname) ? ART : '';
 const KEY = 'mimik-iletisim-2027';
 const $ = id => document.getElementById(id);
 const MOTION = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TASKS = [
-  'Hediyeni bir gazete manşetiyle paketle; manşeti sen yaz.',
-  'Hediyenin yanına 3 kelimelik bir slogan iliştir.',
-  'Paketin üstüne o kişinin "kurumsal kimlik" logosunu çiz.',
-  'Hediyeye bir basın bülteni ekle: "Bugün tarihi bir an..."',
-  'Paketi tek renk yap ve rengin adını notuna yaz.',
-  'Hediyeyle birlikte 15 saniyelik bir reklam cıngılı söyle.',
-  'Paketin üstüne hediyenin film afişini çiz.',
-  'Hediyeye bir "kullanım kılavuzu" ekle, ne kadar saçma o kadar iyi.',
-  'Paketi bir dergi kapağına çevir; kapak yıldızı hediye.',
-  'Hediyeyi bir PS1 oyun kutusu gibi paketle, arkasına oyun açıklaması yaz.'
-];
 
 /* ---------- PS1 mimik sandık ---------- */
 function makeMimic(cv) {
@@ -468,7 +455,7 @@ $('form').addEventListener('submit', e => {
   lastMsgs = [];
   $('list').innerHTML = '';
   pairs.forEach(([g, r]) => {
-    const code = enc({ g, r, b, d, m, t: Math.floor(Math.random() * TASKS.length) });
+    const code = enc({ g, r, b, d, m, t: 0 });
     const msg = 'Selam ' + g + '! Yılbaşı çekilişinde senin adına bir zarf var 🎁\n\n1) Şu linke dokun: ' + linkOf(code) + '\n2) Zarf açılmazsa siteyi aç, "Sana kod mu geldi?" kutusuna bu kodu yaz: ' + code;
     lastMsgs.push(msg);
     const li = document.createElement('li');
@@ -507,7 +494,6 @@ function showEnvelope(data) {
   $('hello').textContent = 'Merhaba ' + data.g + '. Sandık seni bekliyor: zarfını yuttu, geri almak için elini içine sokman lazım.';
   $('who').textContent = data.r;
   $('meta').textContent = [data.b && ('Bütçe: ' + data.b), data.d && ('Gün: ' + data.d)].filter(Boolean).join(' · ');
-  $('task').textContent = TASKS[(data.t | 0) % TASKS.length];
   if (data.m) { $('note').textContent = data.m; $('notebox').hidden = false; }
   const m2 = makeMimic($('mc2'));
   const go = () => {
