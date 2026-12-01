@@ -135,12 +135,12 @@ textarea.fb{grid-column:1/-1;min-height:110px;font-size:14px;margin-top:6px}
       <form class="card" id="form" novalidate>
         <div class="f">
           <label for="names">Katılımcılar <span class="hint">her satıra bir isim</span></label>
-          <textarea id="names" spellcheck="false"></textarea>
+          <textarea id="names" spellcheck="false" placeholder="Ayşe&#10;Mert&#10;Deniz&#10;…"></textarea>
           <p class="small" id="count"></p>
         </div>
         <div class="f">
-          <label for="ex">Birbirine düşmesin <span class="hint">isteğe bağlı, örn. Müge - Kaya</span></label>
-          <textarea id="ex" style="min-height:70px" spellcheck="false" placeholder="Müge - Kaya"></textarea>
+          <label for="ex">Birbirine düşmesin <span class="hint">isteğe bağlı, her satıra bir çift</span></label>
+          <textarea id="ex" style="min-height:70px" spellcheck="false" placeholder="Ayşe - Mert"></textarea>
         </div>
         <div class="row">
           <div class="f"><label for="budget">Bütçe</label><input id="budget" placeholder="örn. 300–500 ₺"></div>
@@ -149,7 +149,7 @@ textarea.fb{grid-column:1/-1;min-height:110px;font-size:14px;margin-top:6px}
         <div class="f"><label for="msg">Zarfa not <span class="hint">isteğe bağlı</span></label><input id="msg" placeholder="örn. Paketi kendin yap, yaratıcılık puanlanacak"></div>
         <button class="big" type="submit">Zarfları sandığa koy</button>
         <p class="err" id="err" role="alert"></p>
-        <p class="small">Liste düzenlenebilir: kişi ekleyip çıkarabilirsin.</p>
+        <p class="small">En az 3 kişi gerekli.</p>
       </form>
       <div class="side">
         <div class="screen"><canvas id="mc1" tabindex="0" aria-label="Noel şapkalı mimik sandık; üzerine gelince dişlerini takırdatır"></canvas></div>
@@ -237,7 +237,6 @@ const TASKS = [
   'Paketi bir dergi kapağına çevir; kapak yıldızı hediye.',
   'Hediyeyi bir PS1 oyun kutusu gibi paketle, arkasına oyun açıklaması yaz.'
 ];
-const SAMPLE = ['Müge','Janet','Cansu','Kaya','Esen','Merve','Mustafa','Melek','Ulaş','Ilgın','Aksoy','Emir'];
 
 /* ---------- PS1 mimik sandık ---------- */
 function makeMimic(cv) {
@@ -496,7 +495,7 @@ async function copy(text, btn, ta) {
 $('copyall').addEventListener('click', e => copy(lastMsgs.join('\n\n— — —\n\n'), e.currentTarget, $('allbox')));
 $('again').addEventListener('click', () => { $('res').style.display = 'none'; $('form').scrollIntoView({ behavior: 'smooth' }); });
 $('names').addEventListener('input', updCount);
-$('names').value = SAMPLE.join('\n'); updCount();
+updCount();
 
 let burst = 0, m1 = null, shown = false;
 function showEnvelope(data) {
